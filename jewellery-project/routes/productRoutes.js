@@ -12,12 +12,13 @@ const {
   getInventorySummary,
 } = require('../controllers/productController');
 
-const { protect }        = require('../middleware/authMiddleware');
+const { protect, optionalProtect } = require('../middleware/authMiddleware');
 const { authorizeRoles } = require('../middleware/roleMiddleware');
 const { upload }         = require('../middleware/uploadMiddleware');
 
 // ── PUBLIC routes — no login needed ──────────────────────────────────────────
-router.get('/', getAllProducts);
+router.get('/', optionalProtect, getAllProducts);
+
 
 // IMPORTANT — /admin/summary must come BEFORE /:id
 // Otherwise Express thinks "summary" is a product ID

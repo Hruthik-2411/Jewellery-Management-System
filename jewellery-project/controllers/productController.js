@@ -27,7 +27,7 @@ const addProduct = async (req, res) => {
   if (!name || !category || !metalType || !purity || !weightFrom || !weightTo) {
     res.status(400);
     throw new Error('Please provide name, category, metalType, purity, weightFrom, weightTo');
-  }
+  } 
 
   // Handle uploaded images
   // req.files is set by multer upload middleware
@@ -89,18 +89,22 @@ const getAllProducts = async (req, res) => {
   // only show visible items
   // If from admin, show all
   if (!req.user) {
-    filter.isVisible = true;
-    filter.isAvailableInShop = true;
-  }
-
+  filter.isVisible = true;
+  filter.isAvailableInShop = true;
+} else if (req.query.includeHidden !== 'true') {
+  // admin but not explicitly asking for all — apply isVisible filter if passed
+  if (isVisible === 'true')  filter.isVisible = true;
+  if (isVisible === 'false') filter.isVisible = false;
+}
+// if includeHidden=true — no isVisible filter at all, return everything
   if (metalType)  filter.metalType = metalType;
   if (category)   filter.category  = category;
   if (purity)     filter.purity    = purity;
 
   // isVisible filter — admin can filter by this
-  if (isVisible !== undefined && req.user) {
-    filter.isVisible = isVisible === 'true';
-  }
+  if (isVisible === 'true')  filter.isVisible = true;
+  if (isVisible === 'false') filter.isVisible = false;
+  
 
   // Only show items with stock > 0
   if (inStock === 'true') {
@@ -129,6 +133,8 @@ const getAllProducts = async (req, res) => {
     .limit(limitNum)
     .populate('agent', 'name phone')
     .populate('createdBy', 'name');
+  console.log('Query params:', req.query);
+  console.log('Filter being applied:', filter);
 
   const totalCount = await Product.countDocuments(filter);
 
@@ -382,6 +388,7 @@ const getInventorySummary = async (req, res) => {
     },
   });
 };
+
 
 module.exports = {
   addProduct,
