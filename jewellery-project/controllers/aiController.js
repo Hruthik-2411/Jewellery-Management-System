@@ -12,26 +12,27 @@ const { calculateAccruedInterest } = require('../utils/calculateInterest');
 const callClaude = async (systemPrompt, userMessage) => {
   try {
     const response = await axios.post(
-      'https://api.anthropic.com/v1/messages',
+      'https://api.groq.com/openai/v1/chat/completions',
       {
-        model:      'claude-sonnet-4-20250514',
-        max_tokens: 1024,
-        system:     systemPrompt,
-        messages:   [{ role: 'user', content: userMessage }],
+        model:       process.env.GROQ_MODEL || 'llama-3.3-70b-versatile',
+        max_tokens:  1024,
+        temperature: 0.7,
+        messages: [
+          { role: 'system',  content: systemPrompt  },
+          { role: 'user',    content: userMessage   },
+        ],
       },
       {
         headers: {
-          'x-api-key':         process.env.CLAUDE_API_KEY,
-          'anthropic-version': '2023-06-01',
-          'content-type':      'application/json',
-          'anthropic-dangerous-direct-browser-access': 'true',
+          'Authorization': `Bearer ${process.env.GROQ_API_KEY}`,
+          'Content-Type':  'application/json',
         },
         timeout: 30000,
       }
     );
-    return response.data.content[0].text;
+    return response.data.choices[0].message.content;
   } catch (error) {
-    console.error('Claude API error:', error.response?.data || error.message);
+    console.error('Groq API error:', error.response?.data || error.message);
     throw new Error(error.response?.data?.error?.message || 'AI service unavailable');
   }
 };

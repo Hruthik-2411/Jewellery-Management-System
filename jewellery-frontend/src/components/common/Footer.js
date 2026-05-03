@@ -43,7 +43,7 @@ export default function Footer() {
                   fontWeight: '700',
                 }}
               >
-                Sri Jewellery
+                Sri Palivela Jewellery
               </span>
             </div>
             <p
@@ -107,7 +107,7 @@ export default function Footer() {
               
               {/* FIXED WhatsApp Link */}
               <a
-                href="https://wa.me/919876543210"
+                href="https://wa.me/919440541796"
                 target="_blank"
                 rel="noreferrer"
                 style={{
@@ -119,7 +119,7 @@ export default function Footer() {
                   textDecoration: 'none',
                 }}
               >
-                <FaWhatsapp size={16} /> +91 98765 43210
+                <FaWhatsapp size={16} /> +91 9440541796
               </a>
 
               <div
@@ -131,7 +131,7 @@ export default function Footer() {
                   fontSize: '14px',
                 }}
               >
-                <FaPhone size={14} /> +91 98765 43210
+                <FaPhone size={14} /> +91 9440541796
               </div>
 
               <div
@@ -145,8 +145,8 @@ export default function Footer() {
               >
                 <FaMapMarkerAlt size={14} style={{ marginTop: '3px' }} />
                 <span>
-                  123 Gold Market Street,<br />
-                  Vijayawada, AP 520001
+                  Main Road,<br />
+                  Salur, AP 535591
                 </span>
               </div>
             </div>
@@ -162,7 +162,7 @@ export default function Footer() {
             fontSize: '13px',
           }}
         >
-          © {new Date().getFullYear()} Sri Jewellery. {t('rights')}.
+          © {new Date().getFullYear()} Sri Palivela Jewellery. {t('rights')}.
         </div>
       </div>
     </footer>

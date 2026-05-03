@@ -8,7 +8,7 @@ import { buildWhatsAppLink }           from '../../utils/whatsapp';
 // Sample product images from Unsplash (free to use)
 const SAMPLE_IMAGES = [
   'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=400&q=80',
-  'https://images.unsplash.com/photo-1601121141461-9d6647bef0a1?w=400&q=80',
+  'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=400&q=80',
   'https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?w=400&q=80',
   'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=400&q=80',
   'https://images.unsplash.com/photo-1573408301185-9519f94816a5?w=400&q=80',
@@ -159,7 +159,7 @@ export default function HomePage() {
                   borderRadius: '16px',
                   overflow:     'hidden',
                   aspectRatio:  '1',
-                  transform:    i === 1 || i === 2 ? 'translateY(24px)' : 'none',
+                  
                   boxShadow:    '0 8px 32px rgba(0,0,0,0.4)',
                 }}>
                   <img

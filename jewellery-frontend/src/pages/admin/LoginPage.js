@@ -70,7 +70,7 @@ export default function LoginPage() {
             color:       '#1A1208',
             marginBottom:'6px',
           }}>
-            Sri Jewellery
+            Sri Palivela Jewellery
           </h1>
           <p style={{ color: '#8A7050', fontSize: '14px' }}>Admin Panel — Staff Login</p>
         </div>

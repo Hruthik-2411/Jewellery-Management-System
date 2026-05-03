@@ -61,7 +61,7 @@ export default function Navbar() {
               color:       '#C9A84C',
               lineHeight:  '1.1',
             }}>
-              Sri Jewellery
+              Sri Palivela Jewellery
             </div>
             <div style={{
               fontSize: '11px',
